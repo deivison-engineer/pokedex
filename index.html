@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pokédex interativa que consome a PokeAPI: busque, filtre por tipo e favorite Pokémon.">
+  <title>Pokédex — PokeAPI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8102e'/%3E%3Cpath d='M2 16h28' stroke='%23101b2d' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff' stroke='%23101b2d' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#resultados">Ir para os resultados</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Pokédex</h1>
+      <p>Busque, filtre e favorite Pokémon usando a PokeAPI.</p>
+
+      <form id="filters" class="filters" role="search" autocomplete="off">
+        <div class="field">
+          <label for="search">Nome ou número</label>
+          <input id="search" type="search" placeholder="Ex.: pika ou 25">
+        </div>
+        <div class="field">
+          <label for="type">Tipo</label>
+          <select id="type"><option value="">Todos os tipos</option></select>
+        </div>
+        <button id="fav-toggle" class="btn btn--ghost" type="button" aria-pressed="false">♥ Só favoritos</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="resultados" class="wrap" tabindex="-1">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="loader" class="loader" hidden><span class="spinner" aria-hidden="true"></span> Carregando…</div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <ul id="grid" class="grid"></ul>
+    <div class="more"><button id="more" class="btn" type="button" hidden>Carregar mais</button></div>
+  </main>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title"></dialog>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>. Projeto acadêmico de front-end.</p></div>
+  </footer>
+</body>
+</html>
